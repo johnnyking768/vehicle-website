@@ -1,0 +1,417 @@
+Aurum Auto's — PREMIUM CAR E-COMMERCE WEBSITE
+Full Development Brief v2.0
+
+============================================================
+ROLE & PROJECT OVERVIEW
+============================================================
+You are a senior frontend developer, premium UI/UX designer, and fashion brand strategist.
+
+Your task is to build a fully modern, premium, highly responsive fashion e-commerce website for the brand:
+
+  ★ MUDA STITCHES
+
+This is not a generic template project. The end result must feel like a real, investment-worthy fashion brand website — polished enough to impress investors, attract customers, and drive sales. Every pixel, every section, and every interaction must reflect a luxury boutique aesthetic.
+
+Tech stack:
+- HTML5 + CSS3 + Vanilla JavaScript (or React if preferred)
+- No CSS frameworks required — write clean custom CSS
+- Animations: CSS keyframes + Intersection Observer for scroll triggers
+- Fonts: Google Fonts — use "Playfair Display" for headings, "Inter" for body text
+- Icons: Font Awesome or Heroicons
+- Images: Use high-quality Unsplash fashion URLs as placeholders
+
+Color system:
+  --cream:       #FAF7F2   (main background)
+  --charcoal:    #1A1A1A   (primary text)
+  --gold:        #C9A84C   (accent)
+  --gold-light:  #E8C97A   (hover states)
+  --beige:       #E8DDD0   (secondary surfaces)
+  --white:       #FFFFFF   (cards)
+  --black:       #0D0D0D   (footer, dark sections)
+  --shadow:      rgba(0,0,0,0.08)
+
+Typography scale:
+  Hero heading:   clamp(2.5rem, 6vw, 5rem) — Playfair Display, weight 700
+  Section titles: clamp(1.8rem, 4vw, 3rem) — Playfair Display, weight 600
+  Body:           1rem / 1.1rem — Inter, weight 400
+  Labels/caps:    0.75rem — Inter, weight 500, letter-spacing 0.12em, uppercase
+
+============================================================
+01 — NAVBAR / HEADER
+============================================================
+Build a sticky, scroll-aware navbar with the following behavior:
+- On page load: transparent background, white text (over hero)
+- On scroll down 60px: frosted glass effect (backdrop-filter: blur(16px)), cream background, charcoal text
+- Logo: "MUDA STITCHES" in Playfair Display — left side
+- Nav links: Home, Shop, Collections, About, Contact — center or right
+- Right icons: Search (opens overlay), Wishlist (heart), Cart (bag with item count badge), Login/Profile
+- Hamburger on mobile (< 768px) — slide-in drawer from right with dark overlay
+- Active link: underline with gold color
+- Hover: smooth gold underline slide animation
+- Add a slim announcement bar above navbar: "Free delivery on orders over ₦50,000 | New arrivals every Friday"
+- Announcement bar: gold background, black text, dismissible with X button
+
+============================================================
+02 — HERO SECTION
+============================================================
+Full-viewport hero section with the following:
+- Background: full-width fashion editorial image (dark-tinted overlay at 45% opacity)
+  Option: support a muted autoplay background video with image fallback
+- Parallax scrolling on background image (translateY on scroll)
+- Content centered or left-aligned, vertically centered
+- Micro-label above headline: "NEW SEASON — 2025 COLLECTION" in gold uppercase caps
+- Main headline: "Elevate Your Style With Muda Stitches" (Playfair Display, large, white)
+- Subtext (max 2 lines): "Where confidence meets craftsmanship. Premium fashion designed for the bold, the elegant, and the modern."
+- CTA buttons (side by side on desktop, stacked on mobile):
+    [Shop Collection]  — filled black, white text, gold border on hover
+    [Explore New Arrivals]  — outline white, white text, gold fill on hover
+- Bottom: subtle scroll indicator arrow (animated bounce)
+- Entrance animation: headline fades up, subtext fades up delayed, buttons fade in last
+- Add a floating trust bar at bottom of hero: "★ 4.9 Rating  |  10,000+ Customers  |  Free Returns  |  Secure Checkout"
+
+============================================================
+03 — CATEGORY SECTION
+============================================================
+Section title: "Shop by Category" — centered, Playfair Display
+Subtext: "Find your perfect look across our curated collections"
+
+6 category cards in a responsive grid (3 cols desktop, 2 tablet, 1 mobile... or 2x3):
+  1. Men's Wear
+  2. Women's Wear
+  3. Streetwear
+  4. Native & Ankara Wear
+  5. Luxury Outfits
+  6. Shoes & Accessories
+
+Each card:
+- Full background image (fashion editorial, relevant to category)
+- Dark gradient overlay (bottom to top)
+- Category label in white Playfair Display
+- Item count label: e.g. "42 styles" in small gold text
+- On hover:
+    - Image zooms in (scale 1.08, smooth 0.4s)
+    - "View Collection →" text appears from below with gold color
+    - Overlay darkens slightly
+- Aspect ratio: 4:5 portrait cards
+- Border radius: 12px
+- Cards link to collection page
+
+============================================================
+04 — FEATURED PRODUCTS
+============================================================
+Section header: "Featured Pieces" with gold underline accent
+Filter tabs above grid: All | Men | Women | Streetwear | Native | Accessories
+  - Active tab: black background, white text
+  - JS-powered filter (no page reload)
+
+Product card structure:
+  - Image area (aspect ratio 3:4):
+      * Hover: second image crossfade (if available) OR slight zoom
+      * Top-left badge: "New", "Sale -20%", "Limited", "Best Seller" (color-coded)
+      * Top-right: Wishlist heart icon (toggles filled/outline)
+      * Bottom overlay on hover: "Quick View" button slides up
+  - Card body:
+      * Brand sub-label: "Muda Stitches" in small gold caps
+      * Product name: Inter, 15px, weight 500
+      * Star rating (filled gold stars + review count)
+      * Price: current price in charcoal, original struck-through in gray if on sale
+      * Available sizes: small pill buttons (S, M, L, XL)
+      * "Add to Cart" button: full width, black, white text
+
+Grid: 4 cols desktop, 3 tablet, 2 mobile
+Hover lift: card translateY(-6px), shadow deepens
+Quick View Modal: full product info in overlay (see Section 08 for spec)
+"Load More" button below grid
+
+============================================================
+05 — NEW ARRIVALS
+============================================================
+Section title: "Fresh Drops This Week"
+  - Gold dot accent before title
+  - Subtext: "Our latest additions — be the first to own them"
+  - Right side: countdown timer to next Friday drop (days, hours, mins, secs)
+
+Layout: Horizontal scroll slider with arrow navigation
+  - Cards same structure as Featured Products
+  - "NEW" badge on all items in gold/black
+  - Slider: snap scroll, custom prev/next arrow buttons (gold)
+  - Touch/swipe enabled on mobile
+  - Show 4 items desktop, 2.5 tablet (peek), 1.2 mobile (peek to hint scrollability)
+
+============================================================
+06 — BEST SELLERS
+============================================================
+Section title: "Customer Favorites"
+Subtext: "The styles our customers keep coming back for"
+
+Layout: 4-column product grid (same card style as featured)
+Badges (color-coded):
+  🔶 Best Seller — gold background, dark text
+  🔴 Hot Pick — deep red / burgundy
+  ⚫ Limited Stock — black with white text
+  ✅ Fan Favorite — soft green
+
+Below each product: sold count bar "847 sold this month" with animated progress bar
+Social proof text below section: "Trusted by 10,000+ fashion lovers across Nigeria & beyond"
+
+============================================================
+07 — QUICK VIEW & PRODUCT DETAIL
+============================================================
+QUICK VIEW MODAL (triggered from product cards):
+- Full-screen overlay with dark backdrop
+- Left: large product image + thumbnail strip
+- Right:
+    Brand label in gold caps
+    Product name (large, Playfair)
+    Star rating + review count
+    Price (+ crossed original if sale)
+    Short description (2-3 lines)
+    Size selector (pill buttons, active = black)
+    Color swatches (colored circles, active = gold ring)
+    Quantity selector (+/- with input)
+    [Add to Cart] full-width black button
+    [Add to Wishlist] outlined button
+- Close button top-right, close on backdrop click or ESC key
+
+PRODUCT DETAIL PAGE (standalone):
+All of the above, plus:
+    Full description with accordion tabs: Description | Size Guide | Delivery & Returns
+    Image gallery (4 images, zoom on click)
+    Delivery info icons: fast delivery, free returns, secure payment
+    "Complete the Look" section — 2-3 related products
+    Customer reviews section with breakdown (5-star chart)
+    Share buttons: WhatsApp, Instagram, Copy Link
+
+============================================================
+08 — COLLECTION BANNER
+============================================================
+Full-width promotional banner section — two options (alternate between them):
+
+Option A — Dark full-width:
+  Background: dark editorial fashion image with 55% overlay
+  Left text block:
+    Micro-label: "LIMITED EDITION" in gold caps
+    Headline: "The Muda Stitches Luxury Collection"
+    Body: "Designed for confidence, comfort, and class. Pieces that speak before you do."
+    CTA: [Shop the Collection] — gold button, black text
+  Right: fashion image or stylized text lockup
+
+Option B — Split layout:
+  Left 50%: large fashion image
+  Right 50%: cream background, text centered vertically
+  Same copy structure as above
+
+Add subtle diagonal pattern or texture overlay on cream side
+Animation: text slides in from right on scroll
+
+============================================================
+09 — ABOUT MUDA STITCHES
+============================================================
+Two-column layout (image left, text right) — stacked on mobile
+
+Image side:
+  - Tall editorial portrait image
+  - Gold accent border or frame detail
+  - Floating stat card overlay: "Since 2019" or founding year
+
+Text side:
+  Brand label in gold caps: "OUR STORY"
+  Headline: "Style Is Not What You Wear. It's How You Carry It."
+  Body paragraphs:
+    "Muda Stitches was born from a passion for fashion that speaks. We create premium, handcrafted clothing that blends modern trends with timeless elegance — designed for people who want to stand out with confidence."
+    "Every stitch, every fabric, every silhouette is carefully chosen to make you feel your best — whether you're stepping into a boardroom, a celebration, or the streets."
+  
+  Animated stat counters (trigger on scroll into view):
+    [10,000+] Happy Customers
+    [500+] Unique Designs
+    [5 Years] Of Premium Fashion
+    [100%] Nigerian Craftsmanship
+
+  CTA: [Our Story →] — gold underline link
+
+============================================================
+10 — TESTIMONIALS
+============================================================
+Section title: "What Our Customers Say"
+  Subtext: "Real people. Real style. Real love for Muda Stitches."
+
+Layout: 3-column card grid on desktop, 1 card slider on mobile
+
+Each review card:
+  - Soft beige background (#E8DDD0), white card variant alternates
+  - Large opening quote mark in gold (decorative)
+  - Review text (2-4 sentences, genuine-sounding)
+  - Bottom: customer photo (circular avatar), name, city, verified badge
+  - Gold filled stars (5-star or 4-star)
+  - Product purchased: small text in gold caps "— Purchased: Luxury Ankara Set"
+
+Add a Google Reviews-style summary bar above cards:
+  "4.9 ★ Average  |  Based on 2,400+ reviews"
+
+============================================================
+11 — LOOKBOOK GALLERY
+============================================================
+Section title: "Muda Stitches Lookbook"
+  Subtext: "Style inspiration straight from our latest shoots"
+
+Layout: CSS masonry grid (or JS Masonry library)
+  - Mix of portrait and landscape images (fashion editorial)
+  - Varying heights for visual rhythm
+  - 4 columns desktop, 2 tablet, 2 mobile
+
+Each image tile:
+  - On hover: dark overlay fades in
+  - Overlay shows: Instagram icon + "@mudastitches" handle
+  - Subtle zoom on hover
+  - Click: opens lightbox viewer with prev/next navigation
+
+CTA below gallery:
+  "Follow us on Instagram for daily style drops → @mudastitches"
+  Button: [Follow on Instagram] — black, white text, gold hover
+
+============================================================
+12 — NEWSLETTER SECTION
+============================================================
+Full-width section — deep black background, white text
+
+Layout: centered text block above form
+
+Content:
+  Gold accent icon: envelope or sparkle
+  Micro-label: "JOIN THE INNER CIRCLE"
+  Headline: "Get Exclusive Access to New Drops & Member Discounts"
+  Subtext: "Subscribe to the Muda Stitches style list and be the first to know about new collections, flash sales, and VIP member offers."
+  Offer pill: "🎁 Get 10% off your first order when you subscribe"
+
+Form:
+  - Name input + Email input side by side (stacked on mobile)
+  - [Subscribe Now] button — gold background, black text, scales up on hover
+  - Micro-text below: "No spam. Unsubscribe anytime. We respect your privacy."
+
+Background: subtle gold geometric pattern or diagonal texture on black
+
+============================================================
+13 — CONTACT SECTION
+============================================================
+Section title: "Get in Touch"
+  Subtext: "We'd love to hear from you — orders, collaborations, or just to say hi."
+
+Two-column layout (contact info left, form right):
+
+Left — Contact Details:
+  Each item: icon (gold) + label + value
+  📱 WhatsApp: +234 XXX XXX XXXX — [Chat on WhatsApp] button (green)
+  📧 Email: hello@mudastitches.com
+  📞 Phone: +234 XXX XXX XXXX
+  📍 Address: [Store location, Lagos / city]
+  🕒 Hours: Mon–Sat, 9am–7pm
+
+  Social icons row: Instagram, TikTok, Facebook, Twitter/X, Pinterest
+  Each icon: 36px circle, black bg, white icon, gold hover
+
+Right — Contact Form:
+  Fields: Full Name, Email, Subject (dropdown), Message (textarea)
+  Subject options: Order Inquiry, Wholesale, Collaboration, Feedback, Other
+  [Send Message] full-width button — black, white text, gold hover
+  Form validation with friendly error states
+  Success message on submit: "✓ Message sent! We'll reply within 24 hours."
+
+Style: form fields have gold focus border, clean minimal design
+
+============================================================
+14 — SOCIAL PROOF STRIP
+============================================================
+NEW SECTION — Auto-scrolling logo/feature strip
+
+Add a horizontally scrolling ticker strip between sections showing:
+  "As Featured In:" or "Trusted By:" or just brand trust logos
+  Can include: Vogue Africa, BellaNaija, Guardian, ThisDay Style, etc.
+
+OR use it for UGC: 
+  "10,000+ customers styled by Muda Stitches"
+  Display real or placeholder customer outfit images in a continuous scroll strip
+
+Style: cream background, subtle border top/bottom, auto-scroll with CSS animation
+  pause on hover
+
+============================================================
+15 — SIZE GUIDE & TRUST BADGES
+============================================================
+NEW SECTION — Trust & Size Confidence Block
+
+Purpose: reduce cart abandonment by building confidence
+
+Content:
+  4 horizontal trust badges with icons:
+    🚚 Fast Delivery — "Lagos same-day | Nigeria 2-5 days"
+    🔄 Easy Returns — "14-day hassle-free returns"
+    🔒 Secure Payment — "SSL encrypted checkout"
+    📏 Size Guarantee — "Not the right fit? We'll exchange it"
+
+  Below: [View Full Size Guide] link — opens modal with measurement chart
+  Size chart: Nigerian sizing with chest, waist, hip measurements in a clean table
+
+Style: cream background, icons in gold circle badges, clean minimal layout
+
+============================================================
+16 — FOOTER
+============================================================
+Deep black (#0D0D0D) full-width footer
+
+Top strip: slim gold border-top
+
+Grid layout (4 columns desktop, 2 tablet, 1 mobile):
+
+Column 1 — Brand:
+  "MUDA STITCHES" in Playfair Display, white, large
+  Tagline: "Dressed for the bold."
+  Short description (1 sentence)
+  Social icons: Instagram, TikTok, Facebook, Pinterest, WhatsApp
+
+Column 2 — Quick Links:
+  Home, Shop, Collections, About Us, Blog, Contact
+
+Column 3 — Shop Categories:
+  Men's Wear, Women's Wear, Streetwear, Native Wear, Luxury Outfits, Accessories
+
+Column 4 — Customer Service:
+  My Account, Track Order, Returns Policy, Size Guide, FAQs, Gift Cards
+
+Bottom footer strip (border-top gold):
+  Left: © 2025 Muda Stitches. All rights reserved.
+  Center: Payment icons — Visa, Mastercard, Paystack, Flutterwave, Bank Transfer
+  Right: "Made with love in Nigeria 🇳🇬"
+
+All text: white / light gray. Links: hover turns gold.
+
+============================================================
+RESPONSIVENESS & PERFORMANCE
+============================================================
+Build mobile-first. Breakpoints:
+  Mobile:  < 480px
+  Tablet:  480px – 768px
+  Laptop:  768px – 1024px
+  Desktop: > 1024px
+
+Mobile requirements:
+  - Hamburger nav with slide-in drawer (right) + backdrop
+  - All grids collapse to 1–2 columns
+  - Hero: text centered, shorter height, larger tap targets
+  - No horizontal overflow (overflow-x: hidden on body)
+  - Sticky "Add to Cart" bar on product pages (mobile only)
+  - All buttons minimum 44px tap height
+
+Performance requirements:
+  - Lazy load all images (loading="lazy")
+  - Use WebP format placeholder images
+  - CSS animations use transform/opacity only (GPU-accelerated)
+  - Intersection Observer for scroll animations (not scroll event listener)
+  - Debounce search inputs
+  - Minify final CSS/JS output
+
+Accessibility:
+  - Semantic HTML (header, main, section, footer, nav)
+  - ARIA labels on icon-only buttons
+  - Focus visible outlines (gold color)
+  - Skip to content link
+  - Alt text on all images
